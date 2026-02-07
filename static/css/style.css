@@ -24,6 +24,7 @@
     --gradient-candy: linear-gradient(135deg, #FFB6C1 0%, #89F0E7 50%, #D4BBFF 100%);
     --gradient-game: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     --gradient-sky: linear-gradient(180deg, #87CEEB 0%, #E0F6FF 100%);
+    --gradient-sky-light: linear-gradient(135deg, #B8D4E6 0%, #E0F6FF 50%, #FFFFFF 100%);
 
     /* 背景色 */
     --bg-main: #FFF5F8;               /* 淡粉白 */

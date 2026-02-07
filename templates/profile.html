@@ -14,223 +14,428 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
-        .profile-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 3rem 0;
-            margin-bottom: 2rem;
+        .profile-hero-section {
+            background: var(--gradient-sky-light);
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 0;
         }
-        .profile-avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
+
+        .profile-character {
+            position: relative;
             display: flex;
-            align-items: center;
             justify-content: center;
-            font-size: 3rem;
-            margin: 0 auto 1rem;
-            border: 4px solid rgba(255, 255, 255, 0.3);
+            align-items: center;
         }
-        .stat-card {
+
+        .profile-stats-section {
+            background: linear-gradient(180deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            padding: 4rem 0;
+        }
+
+        .game-stat-card {
             background: white;
-            border-radius: 1rem;
-            padding: 1.5rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-            border-left: 4px solid #667eea;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.15);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            height: 100%;
         }
-        .stat-card:hover {
-            transform: translateY(-5px);
+
+        .game-stat-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gradient-start);
+            box-shadow: 0 12px 32px rgba(102, 126, 234, 0.25);
         }
-        .stat-number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #667eea;
-        }
-        .activity-item {
-            border-left: 3px solid #667eea;
-            padding-left: 1rem;
+
+        .game-stat-icon {
+            font-size: 3rem;
             margin-bottom: 1rem;
         }
-        .activity-time {
-            font-size: 0.9rem;
+
+        .game-stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .emotion-stats-card,
+        .recent-activity-card,
+        .achievements-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.12);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .emotion-stats-card:hover,
+        .recent-activity-card:hover,
+        .achievements-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(102, 126, 234, 0.2);
+        }
+
+        .emotion-tag-game {
+            display: inline-block;
+            background: linear-gradient(135deg, #fff9c4 0%, #fecaca 100%);
+            color: #92400e;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin: 0.5rem;
+            box-shadow: 0 2px 8px rgba(251, 146, 60, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .emotion-tag-game:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(251, 146, 60, 0.4);
+        }
+
+        .activity-item-game {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .activity-item-game:hover {
+            transform: translateX(8px);
+            border-left-color: #764ba2;
+        }
+
+        .achievement-badge {
+            background: linear-gradient(135deg, #fff9c4 0%, #fecaca 100%);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 4px 16px rgba(251, 146, 60, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .achievement-badge:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 24px rgba(251, 146, 60, 0.4);
+        }
+
+        .achievement-icon {
+            font-size: 2.5rem;
+        }
+
+        .achievement-info h6 {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            color: #92400e;
+        }
+
+        .achievement-info small {
             color: #6b7280;
         }
-        .emotion-tag {
+
+        .badge-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
             display: inline-block;
-            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-            color: #92400e;
-            padding: 0.25rem 0.75rem;
-            border-radius: 1rem;
-            font-size: 0.875rem;
-            margin: 0.25rem;
+            font-weight: 600;
+            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
         }
     </style>
 </head>
 <body>
-    <!-- 导航栏 -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <!-- 导航栏 - 游戏风格 -->
+    <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
             <a class="navbar-brand" href="/">
-                <i class="fas fa-heart me-2"></i>心灵守护者
+                <span class="navbar-logo-emoji">💖</span>
+                CBT情绪日记游戏
             </a>
-
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="/"><i class="fas fa-home me-1"></i>首页</a>
+                        <a class="nav-link" href="/">首页</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/diary"><i class="fas fa-book me-1"></i>日记</a>
+                        <a class="nav-link" href="/diary">情绪日记</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/profile">个人资料</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/postcards">🦊 明信片</a>
                     </li>
                 </ul>
-
-                <div class="navbar-nav">
+                <div class="d-flex gap-2 align-items-center">
                     <!-- 未登录状态 -->
-                    <div id="auth-guest" class="d-flex">
-                        <a class="nav-link login-link" href="/login">登录</a>
-                        <a class="nav-link register-link" href="/register">注册</a>
+                    <div id="authGuest" class="d-flex gap-2">
+                        <a href="/login" class="btn btn-outline">登录</a>
+                        <a href="/register" class="btn btn-primary">注册</a>
                     </div>
 
                     <!-- 已登录状态 -->
-                    <div id="auth-user" class="dropdown d-none">
-                        <button class="btn btn-outline-light dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
-                            <i class="fas fa-user-circle me-1"></i>
-                            <span id="username">用户</span>
-                        </button>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="/profile" style="cursor: pointer;"><i class="fas fa-user me-2"></i>个人资料</a></li>
-                            <li><a class="dropdown-item" href="/settings" style="cursor: pointer;"><i class="fas fa-cog me-2"></i>设置</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="javascript:void(0);" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>退出登录</a></li>
-                        </ul>
+                    <div id="authUser" class="d-flex gap-2 align-items-center d-none">
+                        <div class="dropdown">
+                            <button class="btn btn-outline dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle me-1"></i>
+                                <span id="username">用户</span>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i>个人资料</a></li>
+                                <li><a class="dropdown-item" href="/settings"><i class="fas fa-cog me-2"></i>设置</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="javascript:void(0);" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>退出登录</a></li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- 个人资料头部 -->
-    <header class="profile-header">
-        <div class="container text-center">
-            <div class="profile-avatar">
-                <i class="fas fa-user"></i>
-            </div>
-            <h1 id="profileUsername">用户名</h1>
-            <p class="lead">记录情绪，疗愈心灵</p>
-            <div class="mt-3">
-                <span class="badge bg-white text-primary me-2">
-                    <i class="fas fa-calendar me-1"></i>
-                    <span id="memberSince">加入时间</span>
-                </span>
-                <span class="badge bg-white text-primary">
-                    <i class="fas fa-fire me-1"></i>
-                    连续记录 <span id="streakDays">0</span> 天
-                </span>
-            </div>
-        </div>
-    </header>
-
     <!-- 主要内容 -->
-    <main class="container">
-        <!-- 统计数据 -->
-        <section class="row mb-5">
-            <div class="col-md-3 col-sm-6 mb-3">
-                <div class="stat-card text-center">
-                    <div class="stat-number" id="totalDiaries">0</div>
-                    <div class="text-muted">总日记数</div>
-                </div>
-            </div>
-            <div class="col-md-3 col-sm-6 mb-3">
-                <div class="stat-card text-center">
-                    <div class="stat-number" id="recentDiaries">0</div>
-                    <div class="text-muted">本周日记</div>
-                </div>
-            </div>
-            <div class="col-md-3 col-sm-6 mb-3">
-                <div class="stat-card text-center">
-                    <div class="stat-number" id="avgPerWeek">0</div>
-                    <div class="text-muted">周平均</div>
-                </div>
-            </div>
-            <div class="col-md-3 col-sm-6 mb-3">
-                <div class="stat-card text-center">
-                    <div class="stat-number" id="gameProgress">Lv.1</div>
-                    <div class="text-muted">游戏等级</div>
+    <main>
+        <!-- Hero 区域 - 个人资料主题 -->
+        <section class="profile-hero-section">
+            <!-- 漂浮的装饰元素 -->
+            <div class="floating-emoji" style="top: 10%; left: 5%; animation-delay: 0s;">😊</div>
+            <div class="floating-emoji" style="top: 20%; right: 10%; animation-delay: 0.5s;">💖</div>
+            <div class="floating-emoji" style="top: 60%; left: 15%; animation-delay: 1s;">✨</div>
+            <div class="floating-emoji" style="bottom: 30%; right: 20%; animation-delay: 1.5s;">🎮</div>
+            <div class="floating-emoji" style="bottom: 15%; left: 25%; animation-delay: 2s;">🌈</div>
+            <div class="floating-emoji" style="top: 40%; right: 8%; animation-delay: 2.5s;">🎨</div>
+
+            <!-- 彩色泡泡背景 -->
+            <div class="bubble" style="left: 10%; top: 20%; animation-delay: 0s;"></div>
+            <div class="bubble" style="left: 80%; top: 10%; animation-delay: 2s;"></div>
+            <div class="bubble" style="left: 50%; top: 50%; animation-delay: 4s;"></div>
+            <div class="bubble" style="left: 20%; top: 70%; animation-delay: 6s;"></div>
+            <div class="bubble" style="left: 70%; top: 60%; animation-delay: 8s;"></div>
+
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 text-white animate-fade-in-up">
+                        <div class="badge-tag mb-3">
+                            <i class="fas fa-user-circle me-2"></i>
+                            我的个人资料
+                        </div>
+                        <h1 class="display-4 fw-bold mb-3">
+                            你好，<span class="gradient-text" id="profileUsername">用户</span>！
+                        </h1>
+                        <p class="lead mb-4" style="opacity: 0.9;">
+                            📝 每一篇日记，都是成长的足迹<br>
+                            💖 每一次记录，都让你更了解自己
+                        </p>
+                        <div class="d-flex gap-3 flex-wrap mb-4">
+                            <span class="badge-section">
+                                <i class="fas fa-calendar me-2"></i>
+                                <span id="memberSince">加入时间</span>
+                            </span>
+                            <span class="badge-section pulse-animation">
+                                <i class="fas fa-fire me-2"></i>
+                                连续记录 <span id="streakDays">0</span> 天
+                            </span>
+                        </div>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <a href="/diary/new" class="btn btn-white btn-lg" style="color: #667eea;">
+                                <i class="fas fa-pen-fancy me-2"></i>
+                                写新日记
+                            </a>
+                            <a href="/postcards" class="btn btn-outline-white btn-lg">
+                                <i class="fas fa-envelope me-2"></i>
+                                查看明信片
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <!-- 小橘角色展示 -->
+                        <div class="character-showcase">
+                            <div class="character-card main-character">
+                                <div class="character-avatar">
+                                    <div class="avatar-circle">
+                                        <span style="font-size: 4rem;">🦊</span>
+                                    </div>
+                                    <div class="character-sparkle sparkle-1">✨</div>
+                                    <div class="character-sparkle sparkle-2">⭐</div>
+                                    <div class="character-sparkle sparkle-3">💫</div>
+                                </div>
+                                <h3 class="character-name">小橘</h3>
+                                <p class="character-desc">你的情绪探险伙伴</p>
+                            </div>
+
+                            <!-- 周围的小角色 -->
+                            <div class="mini-character" style="top: 10%; left: 5%;">
+                                😊
+                                <div class="character-tooltip">开心</div>
+                            </div>
+                            <div class="mini-character" style="top: 15%; right: 10%;">
+                                😢
+                                <div class="character-tooltip">难过</div>
+                            </div>
+                            <div class="mini-character" style="bottom: 20%; left: 10%;">
+                                😡
+                                <div class="character-tooltip">愤怒</div>
+                            </div>
+                            <div class="mini-character" style="bottom: 25%; right: 15%;">
+                                😰
+                                <div class="character-tooltip">焦虑</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 情绪分布 -->
-        <section class="row mb-5">
-            <div class="col-12">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title">
-                            <i class="fas fa-chart-pie me-2 text-primary"></i>情绪分布
-                        </h5>
-                        <div id="emotionStats" class="mt-3">
+        <!-- 统计数据区域 -->
+        <section class="profile-stats-section">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="game-stat-card text-center">
+                            <div class="game-stat-icon">📖</div>
+                            <div class="game-stat-number" id="totalDiaries">0</div>
+                            <div class="text-muted fw-bold">总日记数</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="game-stat-card text-center">
+                            <div class="game-stat-icon">📅</div>
+                            <div class="game-stat-number" id="recentDiaries">0</div>
+                            <div class="text-muted fw-bold">本周日记</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="game-stat-card text-center">
+                            <div class="game-stat-icon">📊</div>
+                            <div class="game-stat-number" id="avgPerWeek">0</div>
+                            <div class="text-muted fw-bold">周平均</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="game-stat-card text-center">
+                            <div class="game-stat-icon">🎮</div>
+                            <div class="game-stat-number" id="gameProgress">Lv.1</div>
+                            <div class="text-muted fw-bold">游戏等级</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 详细内容区域 -->
+        <section class="container my-5">
+            <div class="row g-4">
+                <!-- 情绪分布 -->
+                <div class="col-lg-5">
+                    <div class="emotion-stats-card animate-fade-in-up" style="animation-delay: 0.2s;">
+                        <h4 class="mb-4 fw-bold">
+                            <i class="fas fa-heart me-2 text-primary"></i>
+                            情绪分布
+                        </h4>
+                        <div id="emotionStats">
                             <!-- 情绪标签将动态加载 -->
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- 最近活动 -->
-        <section class="row">
-            <div class="col-md-8">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title">
-                            <i class="fas fa-clock me-2 text-primary"></i>最近活动
-                        </h5>
-                        <div id="recentActivities">
+                <!-- 最近活动 -->
+                <div class="col-lg-7">
+                    <div class="recent-activity-card animate-fade-in-up" style="animation-delay: 0.4s;">
+                        <h4 class="mb-4 fw-bold">
+                            <i class="fas fa-clock me-2 text-primary"></i>
+                            最近活动
+                        </h4>
+                        <div id="recentActivities" style="max-height: 400px; overflow-y: auto;">
                             <!-- 最近活动将动态加载 -->
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="col-md-4">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title">
-                            <i class="fas fa-trophy me-2 text-warning"></i>成就
-                        </h5>
-                        <div class="achievement-list">
-                            <div class="d-flex align-items-center mb-3">
-                                <i class="fas fa-medal fa-2x text-warning me-3"></i>
-                                <div>
-                                    <div class="fw-bold">初学者</div>
-                                    <small class="text-muted">写下第一篇日记</small>
+                <!-- 成就系统 -->
+                <div class="col-12">
+                    <div class="achievements-card animate-fade-in-up" style="animation-delay: 0.6s;">
+                        <h4 class="mb-4 fw-bold">
+                            <i class="fas fa-trophy me-2 text-warning"></i>
+                            我的成就
+                        </h4>
+                        <div class="achievement-list" id="achievements">
+                            <div class="achievement-badge">
+                                <span class="achievement-icon">🏆</span>
+                                <div class="achievement-info">
+                                    <h6>初学者</h6>
+                                    <small>写下第一篇日记</small>
                                 </div>
                             </div>
-                            <div class="d-flex align-items-center mb-3">
-                                <i class="fas fa-star fa-2x text-info me-3"></i>
-                                <div>
-                                    <div class="fw-bold">坚持者</div>
-                                    <small class="text-muted">连续记录7天</small>
+                            <div class="achievement-badge">
+                                <span class="achievement-icon">⭐</span>
+                                <div class="achievement-info">
+                                    <h6>坚持者</h6>
+                                    <small>连续记录7天</small>
                                 </div>
                             </div>
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-crown fa-2x text-success me-3"></i>
-                                <div>
-                                    <div class="fw-bold">情绪大师</div>
-                                    <small class="text-muted">记录50种情绪</small>
+                            <div class="achievement-badge">
+                                <span class="achievement-icon">👑</span>
+                                <div class="achievement-info">
+                                    <h6>情绪大师</h6>
+                                    <small>记录50种情绪</small>
+                                </div>
+                            </div>
+                            <div class="achievement-badge">
+                                <span class="achievement-icon">🎮</span>
+                                <div class="achievement-info">
+                                    <h6>探险家</h6>
+                                    <small>完成10次探险</small>
+                                </div>
+                            </div>
+                            <div class="achievement-badge">
+                                <span class="achievement-icon">🦊</span>
+                                <div class="achievement-info">
+                                    <h6>小橘的朋友</h6>
+                                    <small>累计写日记30天</small>
                                 </div>
                             </div>
                         </div>
@@ -240,10 +445,21 @@
         </section>
     </main>
 
-    <!-- 页脚 -->
-    <footer class="bg-light mt-5 py-4">
+    <!-- 页脚 - 游戏风格 -->
+    <footer class="game-footer mt-5 py-4">
         <div class="container text-center">
-            <p class="text-muted mb-0">© 2024 心灵守护者 - 用爱与科学疗愈心灵</p>
+            <h5 class="mb-3">
+                <i class="fas fa-heart-pulse me-2"></i>
+                CBT情绪日记游戏
+            </h5>
+            <p class="text-white-50 mb-2">
+                © 2025 CBT情绪日记游戏. 保留所有权利.
+            </p>
+            <div class="footer-links">
+                <a href="/about">关于我们</a>
+                <a href="/privacy">隐私政策</a>
+                <a href="/terms">使用条款</a>
+            </div>
         </div>
     </footer>
 
@@ -265,6 +481,7 @@
             await loadUserProfile();
             await loadDiaryStats();
             await loadRecentActivities();
+            initAnimations();
         });
 
         async function loadUserProfile() {
@@ -276,7 +493,10 @@
 
                     // 更新页面显示
                     document.getElementById('profileUsername').textContent = user.username;
-                    document.getElementById('username').textContent = user.username;
+                    const usernameElement = document.getElementById('username');
+                    if (usernameElement) {
+                        usernameElement.textContent = user.username;
+                    }
 
                     // 格式化加入时间
                     const joinDate = new Date(user.created_at);
@@ -302,23 +522,49 @@
                     // 显示情绪分布
                     const emotionStatsEl = document.getElementById('emotionStats');
                     if (Object.keys(stats.emotion_stats).length > 0) {
-                        let html = '<div class="row">';
+                        let html = '<div class="row g-2 justify-content-center">';
                         for (const [emotion, count] of Object.entries(stats.emotion_stats)) {
                             html += `
-                                <div class="col-auto mb-2">
-                                    <span class="emotion-tag">${emotion} (${count})</span>
+                                <div class="col-auto">
+                                    <span class="emotion-tag-game">${emojiFromEmotion(emotion)} ${emotion} (${count})</span>
                                 </div>
                             `;
                         }
                         html += '</div>';
                         emotionStatsEl.innerHTML = html;
                     } else {
-                        emotionStatsEl.innerHTML = '<p class="text-muted">暂无情绪数据</p>';
+                        emotionStatsEl.innerHTML = '<p class="text-muted text-center">暂无情绪数据，快去写第一篇日记吧！📝</p>';
                     }
                 }
             } catch (error) {
                 console.error('Failed to load diary stats:', error);
             }
+        }
+
+        function emojiFromEmotion(emotion) {
+            const emojiMap = {
+                '开心': '😊',
+                '快乐': '😊',
+                '高兴': '😊',
+                '难过': '😢',
+                '悲伤': '😢',
+                '伤心': '😢',
+                '愤怒': '😡',
+                '生气': '😡',
+                '焦虑': '😰',
+                '担心': '😰',
+                '紧张': '😰',
+                '平静': '😌',
+                '放松': '😌',
+                '开心': '😊',
+                '兴奋': '🤩',
+                '疲惫': '😴',
+                '困惑': '😕',
+                '惊讶': '😲',
+                '满意': '😌',
+                '感激': '🥰'
+            };
+            return emojiMap[emotion] || '😊';
         }
 
         async function loadRecentActivities() {
@@ -331,36 +577,91 @@
                     const activitiesEl = document.getElementById('recentActivities');
                     if (diaries.length > 0) {
                         let html = '';
-                        diaries.forEach(diary => {
+                        diaries.forEach((diary, index) => {
                             const date = new Date(diary.created_at);
-                            const relativeTime = getRelativeTime(date);
+                            const formattedDate = date.toLocaleDateString('zh-CN');
+                            const formattedTime = date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
 
                             html += `
-                                <div class="activity-item">
+                                <div class="activity-item-game" style="animation-delay: ${index * 0.1}s;">
                                     <div class="d-flex justify-content-between align-items-start">
-                                        <div>
-                                            <div class="fw-bold">写了一篇日记</div>
-                                            <div class="text-muted small">${diary.content.substring(0, 100)}${diary.content.length > 100 ? '...' : ''}</div>
-                                            ${diary.emotion_tags.length > 0 ? `
-                                                <div class="mt-1">
-                                                    ${diary.emotion_tags.map(tag => `<span class="emotion-tag">${tag}</span>`).join('')}
+                                        <div class="flex-grow-1">
+                                            <div class="fw-bold mb-2">
+                                                <i class="fas fa-book me-2 text-primary"></i>
+                                                写了一篇日记
+                                            </div>
+                                            <div class="text-muted small mb-2">${formattedDate} ${formattedTime}</div>
+                                            <div class="mb-2" style="max-width: 90%;">
+                                                ${diary.content.length > 80 ? diary.content.substring(0, 80) + '...' : diary.content}
+                                            </div>
+                                            ${diary.emotion_tags && diary.emotion_tags.length > 0 ? `
+                                                <div>
+                                                    ${diary.emotion_tags.map(tag => 
+                                                        `<span class="emotion-tag-game">${emojiFromEmotion(tag)} ${tag}</span>`
+                                                    ).join('')}
                                                 </div>
                                             ` : ''}
                                         </div>
-                                        <div class="activity-time">${relativeTime}</div>
+                                        <a href="/diary/${diary.id}" class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
                                     </div>
                                 </div>
                             `;
                         });
                         activitiesEl.innerHTML = html;
                     } else {
-                        activitiesEl.innerHTML = '<p class="text-muted">还没有活动记录</p>';
+                        activitiesEl.innerHTML = `
+                            <div class="text-center py-4">
+                                <div style="font-size: 4rem; margin-bottom: 1rem;">📝</div>
+                                <p class="text-muted">还没有活动记录，快去写第一篇日记吧！</p>
+                                <a href="/diary/new" class="btn btn-primary btn-lg pulse-animation">
+                                    <i class="fas fa-pen-fancy me-2"></i>
+                                    开始写日记
+                                </a>
+                            </div>
+                        `;
                     }
                 }
             } catch (error) {
                 console.error('Failed to load recent activities:', error);
-                document.getElementById('recentActivities').innerHTML = '<p class="text-danger">加载失败</p>';
+                document.getElementById('recentActivities').innerHTML = `
+                    <div class="text-center py-4">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">😕</div>
+                        <p class="text-danger">加载失败，请重试</p>
+                        <button class="btn btn-primary" onclick="loadRecentActivities()">
+                            <i class="fas fa-sync me-2"></i>
+                            重新加载
+                        </button>
+                    </div>
+                `;
             }
+        }
+
+        function initAnimations() {
+            // 为所有游戏化卡片添加入场动画
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.game-stat-card, .emotion-stats-card, .recent-activity-card, .achievements-card').forEach(el => {
+                if (!el.classList.contains('animate-fade-in-up')) {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(30px)';
+                    el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    observer.observe(el);
+                }
+            });
         }
 
         function getRelativeTime(date) {
