@@ -300,7 +300,7 @@
                 </div>
 
                 <div class="text-center mt-5">
-                    <a href="/register" class="btn btn-primary btn-lg">
+                    <a href="javascript:void(0);" id="startExperienceBtn" class="btn btn-primary btn-lg">
                         <i class="fas fa-sparkles"></i>
                         立即开始体验
                     </a>
@@ -475,6 +475,21 @@
             const startAdventureBtn = document.getElementById('startAdventureBtn');
             if (startAdventureBtn) {
                 startAdventureBtn.addEventListener('click', function() {
+                    const token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
+                    if (token) {
+                        // 已登录，跳转到日记页面
+                        window.location.href = '/diary';
+                    } else {
+                        // 未登录，跳转到注册页面
+                        window.location.href = '/register';
+                    }
+                });
+            }
+
+            // 绑定"立即开始体验"按钮 - 根据登录状态跳转
+            const startExperienceBtn = document.getElementById('startExperienceBtn');
+            if (startExperienceBtn) {
+                startExperienceBtn.addEventListener('click', function() {
                     const token = localStorage.getItem('access_token') || sessionStorage.getItem('access_token');
                     if (token) {
                         // 已登录，跳转到日记页面

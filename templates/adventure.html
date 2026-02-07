@@ -786,7 +786,7 @@
         }
     </style>
 </head>
-<body>
+<body data-diary-id="{{ diary_id }}">
     <!-- 加载遮罩 - AI出题等待页面 -->
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-xiaoju">🦊</div>
@@ -912,11 +912,9 @@
 
     <script src="{{ url_for('static', filename='js/adventure.js') }}"></script>
     <script>
-        // 从URL获取diary_id
-        const diaryId = {{ diary_id }};
-
         // 初始化探险
         document.addEventListener('DOMContentLoaded', function() {
+            const diaryId = document.body.dataset.diaryId;
             initAdventure(diaryId);
         });
     </script>

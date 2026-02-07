@@ -356,6 +356,21 @@ def adventure_page(diary_id):
     """探险游戏页面"""
     return render_template('adventure.html', diary_id=diary_id)
 
+@app.route('/about')
+def about_page():
+    """关于我们页面"""
+    return render_template('about.html')
+
+@app.route('/privacy')
+def privacy_page():
+    """隐私政策页面"""
+    return render_template('privacy.html')
+
+@app.route('/terms')
+def terms_page():
+    """使用条款页面"""
+    return render_template('terms.html')
+
 
 # ==================== 管理后台页面路由 ====================
 

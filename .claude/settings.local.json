@@ -28,7 +28,20 @@
       "Bash(dir:*)",
       "Bash(del /q test_auth.py test_auth_new.py test_chatglm.py test_chatglm_simple.py test_deployment.py test_integration.py test_integration_simple.py test_user_prompt.py)",
       "Bash(del /q demo_zhipu.py glm4.py)",
-      "Bash(del /q about.md chatglm.md doubao.md gmae.md PROJECT_PLAN.md DESIGN_PROMPT.md DEPLOY.md README_DEPLOY.md AGENTS.md)"
+      "Bash(del /q about.md chatglm.md doubao.md gmae.md PROJECT_PLAN.md DESIGN_PROMPT.md DEPLOY.md README_DEPLOY.md AGENTS.md)",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTczMzMwNDE2OCwianRpIjoiNTM5NWI5ZjAtNjJjMi00ZTdjLTllOTItOTM2YzZkODNmMGU1IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6OSwibmJmIjoxNzMzMzA0MTY4LCJleHAiOjE3MzMzOTA1Njh9.l4K-9TFVw2MzPnJdJZjx1s8w-XqNvnCjlj_FZwpn27c\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc2NDgzNjQxNCwianRpIjoiMzQ0NWI0Y2ItM2EwZS00ZDNiLThhNTgtZjA4OTRkYmZiZTg1IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEyIiwibmJmIjoxNzY0ODM2NDE0LCJleHAiOjE3NjQ5MjI4MTR9.YnZ4FWC8359FtxEP0fG2Lvu3YYKERvhjfehqk-Fv6D8\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTczMzM4MDU2OCwianRpIjoiNzgwMGJmYzYtMDBlYS00ZDIzLTlmOWEtNzM4NDNhOTQ2OGQyIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEyIiwibmJmIjoxNzMzMzgwNTY4LCJleHAiOjE3MzM0NjY5Njh9.gTIzYJKlqJl-7hPXEQYXPJEPqLRPHHh3j6blYXhEXfk\")",
+      "Bash(PYTHONIOENCODING=utf-8 python:*)",
+      "Bash(cd:*)",
+      "Bash(taskkill:*)",
+      "Bash(tasklist:*)",
+      "Bash(git rm:*)",
+      "Bash(find:*)",
+      "Bash(xargs:*)",
+      "Bash(git -C C:UsersAdministratorDesktopdiary add:*)",
+      "Bash(git -C C:UsersAdministratorDesktopdiary status)",
+      "Bash(del C:UsersAdministratorDesktopdiarynul)"
     ],
     "deny": [],
     "ask": []
